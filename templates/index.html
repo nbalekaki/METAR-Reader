@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>METAR Reader</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>METAR Reader</h1>
+      <p class="subtitle">Aviation Weather Decoder</p>
+    </header>
+
+    <div class="search-box">
+      <input type="text" id="icao-input" placeholder="ICAO code (e.g. KORD, EGLL)" maxlength="4" autocomplete="off" spellcheck="false">
+      <button id="search-btn">Fetch</button>
+    </div>
+
+    <div id="error-msg" class="error hidden"></div>
+    <div id="loading" class="loading hidden">Fetching METAR&hellip;</div>
+
+    <div id="result" class="hidden">
+      <div class="raw-metar">
+        <span class="label">Raw METAR</span>
+        <code id="raw-text"></code>
+      </div>
+
+      <div id="category-badge" class="category-badge"></div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-label">Station</div>
+          <div class="card-value" id="val-station"></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Observation Time</div>
+          <div class="card-value" id="val-time"></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Wind</div>
+          <div class="card-value" id="val-wind"></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Visibility</div>
+          <div class="card-value" id="val-vis"></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Sky Conditions</div>
+          <div class="card-value" id="val-sky"></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Present Weather</div>
+          <div class="card-value" id="val-wx"></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Temperature / Dewpoint</div>
+          <div class="card-value" id="val-temp"></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Altimeter</div>
+          <div class="card-value" id="val-alt"></div>
+        </div>
+      </div>
+
+      <div class="card remarks-card hidden" id="card-remarks">
+        <div class="card-label">Remarks</div>
+        <div class="card-value" id="val-remarks"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
